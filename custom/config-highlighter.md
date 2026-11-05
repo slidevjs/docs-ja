@@ -1,6 +1,6 @@
 # ハイライターの設定
 
-Slidev はコードハイライターとして [Shiki](https://github.com/shikijs/shiki) を使用します。これは TextMate Grammar を使用した構文ハイライター で、VS Code と同じくらい正確です。色付きトークンを生成するための、追加の CSS は不要です。Shiki には [多くの組み込みテーマ](https://shiki.style/themes) も付属しています。Slidev では、[TwoSlash](#twoslash-integration) サポートも提供しています。
+Slidev はコードハイライターとして [Shiki](https://github.com/shikijs/shiki) を使用します。これは TextMate Grammar を使用した構文ハイライター で、VS Code と同じくらい正確です。色付きトークンを生成するための、追加の CSS は不要です。Shiki には [多くの組み込みテーマ](https://shiki.style/themes) も付属しています。Slidev では、[TwoSlash](features/twoslash) サポートも提供しています。
 
 ## Shiki の設定
 
