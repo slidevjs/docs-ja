@@ -108,6 +108,22 @@ $ slidev export --format png
 $ slidev export --format md
 ```
 
+## プレゼンターノート {#presenter-notes}
+
+プレゼンターノートをスライドとは別々に印刷したい場合、[`slidev export-notes`](../builtin/cli#export-notes) を使用してください。これにはスライドエクスポートと同様に [Playwright のインストール](#cli) が必要です。
+
+```bash
+$ slidev export-notes
+```
+
+デフォルトでは、`./slides-export-notes.pdf` が生成されます。PDF にはノートが含まれているスライドのノート、スライドのタイトルと番号が含まれます。ノートが含まれないスライドは除外され、スライドのプレビューは含まれません。
+
+出力するマークダウンファイルや出力ファイル名を指定するには:
+
+```bash
+$ slidev export-notes talk.md --output speaker-notes.pdf
+```
+
 ## オプション
 
 `slidev export` コマンドで使用できる一般的なオプションを以下に示します。オプションの完全なリストについては、[CLI ドキュメント](../builtin/cli#export) を参照してください。
