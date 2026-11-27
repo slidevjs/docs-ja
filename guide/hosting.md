@@ -190,6 +190,29 @@ status = 200
 
 その後、[Vercel ダッシュボード](https://vercel.com/) に移動してリポジトリから新しいサイトを作成します。
 
+### Cloudflare Workers {#cloudflare-workers}
+
+Workers が `/2` や `/presenter/1` などにアクセスされた際に `index.html` で応答できるよう、以下の内容で `wrangler.jsonc` を作ります:
+
+::: details wrangler.jsonc
+
+```jsonc
+{
+  "name": "my-slides",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}
+```
+
+:::
+
+`slidev build` は `_redirects` ファイルが読めるホスティングサービス用に、キャッチオールルールを書き出します。Workers は無限ループを防ぐために、このルールを `Invalid _redirects configuretion` エラーで拒否してデプロイが失敗するようにします。 Slidev は `_redirects` がすでにプロジェクトに存在する場合には書き出さないので、空っぽのファイルを `public/_redirects` に追加してください。
+
+その後、スライドをビルドして `npx wrangler deploy`を実行するか、[Cloudflare dashboard](https://dash.cloudflare.com/)] でリポジトリを接続して、デプロイしてください。
+
 ### Zephyr Cloud {#zephyr-cloud}
 
 To deploy your Slidev deck on  you can add Zephyr support to an existing Slidev project with:
