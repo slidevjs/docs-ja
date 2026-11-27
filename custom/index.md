@@ -71,6 +71,8 @@ pwa: false
 overviewSnapshots: false
 # vue-router のルーターモードを指定します。"history" 、"hash"、または "memory" が指定できます
 routerMode: history
+# ignore duplicate forward navigation within this many milliseconds (0 disables it)
+advanceDebounce: 0
 
 # スライドのカラースキーマ
 # - 'auto' はシステムの設定に従い、切り替えもできるようにします。
