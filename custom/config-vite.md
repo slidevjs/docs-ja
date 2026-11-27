@@ -15,7 +15,7 @@ Slidev は Vite に以下のプラグインを内部的に追加します:
 - [unplugin-icons](https://github.com/unplugin/unplugin-icons)
 - [vite-plugin-vue-markdown](https://github.com/unplugin/unplugin-vue-markdown)
 - [vite-plugin-remote-assets](https://github.com/antfu/vite-plugin-remote-assets)
-- [unocss/vite](https://github.com/unocss/unocss/tree/main/packages/vite)
+- [unocss/vite](https://github.com/unocss/unocss/tree/main/packages-integrations/vite)
 
 上記の組み込みプラグインを設定するには、以下の内容で `vite.config.ts` を作成します。Slidev にはこれらのプラグイン用の [デフォルト設定](https://github.com/slidevjs/slidev/blob/main/packages/slidev/node/vite/index.ts) があることに注意してください。この使用法はそれらの一部をオーバーライドし、アプリを破壊する可能性があります。**高度な機能**として扱い、設定する前に何をしているのかを確認してください。
 
