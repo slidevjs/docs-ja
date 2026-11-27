@@ -16,6 +16,7 @@ outline: deep
 | キーボードショートカット            | ナビゲーションバーのボタン                                                            | 説明                                                                     |
 | ----------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
 | <kbd>f</kbd>                        | <carbon-maximize class="inline-icon-btn"/> <carbon-minimize class="inline-icon-btn"/> | 全画面表示の切り替え                                                     |
+| <kbd>cmd</kbd>+<kbd>enter</kbd> / <kbd>ctrl</kbd>+<kbd>F5</kbd> | -                                                                                     | 全画面表示の切り替え (Google Slides の "スライドショー"、ワイヤレスプレゼンターのショートカット) |
 | <kbd>right</kbd> / <kbd>space</kbd> | <carbon-arrow-right class="inline-icon-btn"/>                                         | 次のアニメーションまたはスライド                                         |
 | <kbd>left</kbd>                     | <carbon-arrow-left class="inline-icon-btn"/>                                          | 前のアニメーションまたはスライド                                         |
 | <kbd>up</kbd>                       | -                                                                                     | 前のスライド                                                             |
