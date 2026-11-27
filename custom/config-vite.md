@@ -21,14 +21,13 @@ Slidev は Vite に以下のプラグインを内部的に追加します:
 
 ```ts twoslash [vite.config.ts]
 /* eslint-disable import/first */
-/// <reference types="@slidev/types" />
 import type MarkdownExit from 'markdown-exit'
 
 declare const MyPlugin: (md: any) => void
 // ---cut---
-import { defineConfig } from 'vite'
+import { defineViteConfig } from '@slidev/types'
 
-export default defineConfig({
+export default defineViteConfig({
   slidev: {
     vue: {
       /* vue options */
@@ -46,6 +45,12 @@ export default defineConfig({
 ```
 
 [型宣言](https://github.com/slidevjs/slidev/blob/main/packages/types/src/vite.ts#L11) でさらに多くのオプションを参照してください。
+
+`defineViteConfig` は Vite の `defineConfig` の Slidev 互換ヘルパーです。ヘルパーを使うことで、TypeScriptに `@slidev/types` で宣言された `slidev` フィールドを認識させることができあす。Vite の `defineConfig` を使用したい場合、ファイルの最初で型宣言してください:
+
+```ts
+/// <reference types="@slidev/types" />
+```
 
 ::: warning
 Slidev によって内部的に使用されたプラグインを再度追加することは許可されていません。例えば、以下のような形は避けてください
