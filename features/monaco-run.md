@@ -41,4 +41,22 @@ console.log('Shown after 1 click')
 ```
 ````
 
+## フォントサイズ
+
+エディタの [`fontSize` オプション](/custom/config-monaco#configure-the-editor) を変更すると、runner の出力にも同じフォントサイズが適用されます。これはインスタンスごとの `editorOptions` とグローバルな Monaco の設定でも動作します。
+
+````md
+```ts {monaco-run} {editorOptions: {fontSize:16}}
+console.log('エディタも出力も16pxです')
+```
+````
+
+出力のフォントサイズだけを `outputFontSize` によって変更することも可能です。数字 (単位は pixel) か CSS 単位が使用できます:
+
+````md
+```ts {monaco-run} {outputFontSize:18}
+console.log('出力だけ18pxです')
+```
+````
+
 現在、Slidev は JavaScript と TypeScript のコードをそのまま実行することができます。カスタム言語のサポートについては、[Custom Code Runners](/custom/config-code-runners) を参照してください。
