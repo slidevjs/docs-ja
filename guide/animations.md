@@ -357,7 +357,7 @@ clickAnimation: up
 }
 ```
 
-詳しくは [スタイルのカスタマイズ](/custom/directory-structure#style) をご覧ください。
+詳しくは [スタイルのカスタマイズ](/custom/directory-structure#style) をご覧ください。スライド番号を書く代わりに表示されているスライドを指定する場合には、`.slidev-page-active` を使用してください。詳しくは [アクティブなスライドを指定する](/custom/directory-structure#targeting-the-active-slide) をご覧ください。
 
 ## モーション {#motion}
 

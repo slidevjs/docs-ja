@@ -91,6 +91,18 @@ import './layouts.css'
 
 構文についての詳細は [こちら](https://unocss.dev/transformers/directives#apply) を確認してください。
 
+### アクティブなスライドを指定する {#targeting-the-active-slide}
+
+スライドのページ番号をハードコーディング (`.slidev-page-7`) せずアクティブなページにスタイルを適用したい場合、Slidev がアクティブなスライドに適用した `#slideshow` の中の `.slidev-page-active` を次のように使ってください:
+
+```css
+.slidev-page-active .my-element {
+  color: red;
+}
+```
+
+これはスライドだけではなく、プレゼンタービューやページごとの印刷・出力表示 (例えば `/2?print=true` や `--per-slide`) でも同じです。ただし、サムネイル、プレビュー画面の「次のスライド」プレビュー、`/print` や `/export` には適用されません。
+
 ## `index.html`
 
 パターン: `index.html`
