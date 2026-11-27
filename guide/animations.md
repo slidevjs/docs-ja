@@ -73,7 +73,7 @@ outline: deep
 ```
 
 クリックするたびに、項目が表示されるようになります。
-ネストされたリストには `depth` プロパティを使用します:
+ネストされたリストのみが含まれている場合には `depth` プロパティで表示する階層の深さを指定できます:
 
 ```md
 <v-clicks depth="2">
@@ -84,6 +84,39 @@ outline: deep
 - Item 2
   - Item 2.1
   - Item 2.2
+
+</v-clicks>
+```
+
+Paragraphs, lists, and tables are often mixed. Without an extra prop, `<v-clicks>` treats each list and each table as one block, so every item in that list appears together. `lists` and `tables` step into those blocks. The number is how many levels deep to reveal.
+文章、リストや表はおよそ混ざります。何も指定しなければ、`<v-clicks>` は各リスト、表を 1 ブロックとして扱うので、一気に全部の要素が表示されます。`lists` と `tables` を指定すると、ブロック内部の要素を段階的に表示できます。数字で、どの深さまで段階的に表示するかを指定します。
+
+- `lists="1"` はトップレベルの要素ごとに表示します。ネストされた要素はその親と同時に表示されます。
+- `lists="2"` はネストされた要素ごとに表示します。数字が増えるごとに、ネストを展開して表示する層も増えます。
+- `tables="1"` は行ごとに表示します。ヘッダー行は表示されたままです。
+- `tables="2"` は各セルごとに表示します。
+
+```md
+<v-clicks lists="2" tables="1">
+
+一番大事な要素です:
+
+- Item 1
+- Item 2
+- Item 3
+
+他の要素です:
+
+- 普通:
+  - Sub item 1
+  - Sub item 2
+- マイナー:
+  - Sub item 3
+
+| 名前  | 優先度   |
+| ----- | -------- |
+| Alpha | High     |
+| Beta  | Low      |
 
 </v-clicks>
 ```
