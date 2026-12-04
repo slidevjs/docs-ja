@@ -39,4 +39,4 @@ $ slidev build --download
 ダウンロードオプションを使用する場合、次の方法でエクスポートオプションを指定することもできます:
 
 - [CLI エクスポートオプション](/builtin/cli#export)
-- [ヘッドマターのエクスポートオプション](/custom/#frontmatter-configures)
+- [ヘッドマターのエクスポートオプション](/custom/#headmatter)

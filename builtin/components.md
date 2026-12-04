@@ -228,7 +228,7 @@ hideInToc: true
 ---
 ```
 
-タイトルは [`<Titles>` コンポーネント](#titles) で表示されます。
+タイトルは [`<TitleRenderer>` コンポーネント](#titlerenderer) で表示されます。
 
 ### 使用例
 

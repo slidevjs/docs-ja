@@ -69,12 +69,12 @@ Slidev のローカルサーバーを起動します。
 
 オプション:
 
-- `--output` (`string`, デフォルト: `exportFilename` (参照: https://sli.dev/custom/#frontmatter-configures) もしくは `[entry]-export` ): 出力先のパス
+- `--output` (`string`, デフォルト: `exportFilename` (参照: https://sli.dev/custom/#headmatter) もしくは `[entry]-export` ): 出力先のパス
 - `--format` (`'pdf', 'png', 'pptx', 'pptx-editable', 'md'`, デフォルト: `'pdf'`): 出力形式。 `pptx` は各スライドを画像で出力し、`pptx-editable` は PowerPoint で編集可能なオブジェクトとして出力します。
 - `--timeout` (`number`, デフォルト: `30000`): 印刷ページのレンダリングのタイムアウト (参照: https://playwright.dev/docs/api/class-page#page-goto)
 - `--range` (`string`): 出力するページ範囲 (例: `'1,4-5,6'`)
 - `--dark` (`boolean`, デフォルト: `false`): ダークテーマで出力する
-- `--with-clicks`, `-c` (`boolean`, デフォルト: `false`): クリックアニメーションごとにページを出力する (参照: https://sli.dev/guide/animations.html#click-animation)
+- `--with-clicks`, `-c` (`boolean`, デフォルト: PPTX では `true`、それ以外では `false`): クリックアニメーションごとにページを出力する (参照: https://sli.dev/guide/animations.html#click-animation)
 - `--theme`, `-t` (`string`): 指定したテーマでオーバーライドする
 - `--omit-background` (`boolean`, デフォルト: `false`): デフォルトのブラウザ背景を削除する
 

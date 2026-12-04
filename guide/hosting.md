@@ -213,6 +213,18 @@ Zephyr でビルドを実行するようにしている場合には、あなた�
 Zephyr Cloud はほとんどのホスティングプロバイダーと少し違います: 毎度の `build` でデプロイが行われます。 
 :::
 
+### deed.page {#deed-page}
+
+[deed.page](https://deed.page) はアカウントなしで静的サイトをホスティングできます。スライドをビルドした後、`dist` フォルダーを圧縮して `PUT` メソットでアップロードしてください。
+
+```bash
+npm run build
+tar -C dist -czf slides.tar.gz .
+curl -T slides.tar.gz -H "X-Spa: 1" "https://deed.page/v1/sites?slug=my-slides"
+```
+
+`X-Spa: 1` ヘッダは、不明なパスに `index.html` を返します。そのため、`/2` や `/presenter/1` といった各スライドへのリンクを引き続き動作させることができます。応答は `https://my-slides.deed.page/` のライブ URL と、トークンが含まれます。`Authorization: Bearer <token>` でトークンを送信すると、同一 Slug のスライドを更新することができます。ファイル制限などについては [deed.page docs](https://deed.page/docs) を参照してください。
+
 ### Docker でホストする {#docker}
 
 コンテナでプレゼンテーションを実行する迅速な方法が必要な場合は、[tangramor](https://github.com/tangramor) によって維持されているプリビルト [docker イメージ](https://hub.docker.com/r/tangramor/slidev) を使用することも、独自にビルドすることもできます。

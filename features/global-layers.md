@@ -13,7 +13,7 @@ Slidev は 3 つのレイヤーを提供しています。プロジェクトル�
 `slide-top.vue` と `slide-bottom.vue` は**各スライド**のレイヤーです。使用法はグローバルレイヤーと似ていますが、各スライドに適用されるため、複数のインスタンスが存在する可能性があります。
 
 ::: tip
-`global-top.vue` または `global-bottom.vue` が現在の遷移状態に依存している場合、エクスポート時には `--per-slide` オプションを使用して、各スライドの状態が適用されるようにする必要があります。あるいは、代わりに `slide-top.vue` と `slide-bottom.vue` を使用することもできます。
+`global-top.vue` または `global-bottom.vue` がスライドの遷移状態に依存している場合、エクスポート時には `--per-slide` オプションを使用して、各スライドの状態が適用されるようにする必要があります (`--format pptx-editable` ではサポートされていません) 。あるいは、代わりに `slide-top.vue` と `slide-bottom.vue` を使用することもできます。
 :::
 
 ## レイヤーの関係
