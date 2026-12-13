@@ -33,6 +33,13 @@ AI コーディングエージェントに Slidev スキルをインストール
 npx skills add slidevjs/slidev
 ```
 
+[Claude Code](https://code.claude.com/) を使用しているのであれば、Claude Marketplace 経由で プラグインとして追加できます:
+
+```bash
+/plugin marketplace add slidevjs/slidev
+/plugin install slidev@slidev-plugins
+```
+
 スキルのソースコードは[ここ](https://github.com/slidevjs/slidev/tree/main/skills/slidev)にあります。
 
 ### プロンプト例

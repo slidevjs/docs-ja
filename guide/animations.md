@@ -73,7 +73,7 @@ outline: deep
 ```
 
 クリックするたびに、項目が表示されるようになります。
-ネストされたリストには `depth` プロパティを使用します:
+ネストされたリストのみが含まれている場合には `depth` プロパティで表示する階層の深さを指定できます:
 
 ```md
 <v-clicks depth="2">
@@ -84,6 +84,39 @@ outline: deep
 - Item 2
   - Item 2.1
   - Item 2.2
+
+</v-clicks>
+```
+
+Paragraphs, lists, and tables are often mixed. Without an extra prop, `<v-clicks>` treats each list and each table as one block, so every item in that list appears together. `lists` and `tables` step into those blocks. The number is how many levels deep to reveal.
+文章、リストや表はおよそ混ざります。何も指定しなければ、`<v-clicks>` は各リスト、表を 1 ブロックとして扱うので、一気に全部の要素が表示されます。`lists` と `tables` を指定すると、ブロック内部の要素を段階的に表示できます。数字で、どの深さまで段階的に表示するかを指定します。
+
+- `lists="1"` はトップレベルの要素ごとに表示します。ネストされた要素はその親と同時に表示されます。
+- `lists="2"` はネストされた要素ごとに表示します。数字が増えるごとに、ネストを展開して表示する層も増えます。
+- `tables="1"` は行ごとに表示します。ヘッダー行は表示されたままです。
+- `tables="2"` は各セルごとに表示します。
+
+```md
+<v-clicks lists="2" tables="1">
+
+一番大事な要素です:
+
+- Item 1
+- Item 2
+- Item 3
+
+他の要素です:
+
+- 普通:
+  - Sub item 1
+  - Sub item 2
+- マイナー:
+  - Sub item 3
+
+| 名前  | 優先度   |
+| ----- | -------- |
+| Alpha | High     |
+| Beta  | Low      |
 
 </v-clicks>
 ```
@@ -217,6 +250,50 @@ CSS レイアウトシステムと同様に、クリックアニメーション�
 
 詳しくは、[`VSwitch` コンポーネント](/builtin/components#vswitch) を参照してください。
 
+### クリック時にマウントする {#mount-on-click}
+
+デフォルトでは、`v-click` は要素を CSS で隠すだけで、スライドがレンダリングされたときにはマウントされ、レイアウトの空間を埋めています。`.mount` 修飾子を使うと、`v-if` のごとく click で表示されたときにマウントされ、隠されたときにアンマウントされます:
+
+```md
+<div v-click.mount> 1 回クリックするとマウントされます </div>
+<div v-after.mount> 前のクリックと一緒にマウントされます </div>
+<div v-click.mount="3"> 3 回クリックするとマウントされます </div>
+<div v-click.mount="[2, 4]"> 2, 3 回目のクリックの間だけマウントされます </div>
+<div v-click.mount.hide="2"> 2 回クリックするとアンマウントされます </div>
+<div v-click.mount.fade-in.up> アニメーション付きでマウントされます </div>
+
+<template v-click.mount="5">
+  <p> 5 回クリックするとマウントされます </p>
+  <p> これもマウントされます </p>
+</template>
+```
+
+コンポーネントには `mount` プロパティを使ってください:
+
+```md
+<v-click mount at="3"> 3 回クリックするとマウントされます </v-click>
+<v-click mount hide> その次のクリックでアンマウントされます </v-click>
+<v-click mount :at="[2, 4]"> 2, 3 回目のクリックの間だけマウントされます </v-click>
+<v-click mount animation="fade-in up"> アニメーション付きでマウントされます </v-click>
+<v-after mount> 前のクリックと一緒にマウントされます </v-after>
+```
+
+順番の指定は相対値や範囲指定を含め、`.mount` がないときと同じように指定します。[Animation presets](#click-animation-presets) も同様に機能します。要素は非表示のスタイル (`opacity: 0`) でマウントされ、次のフレームでそのスタイルが消えるので、通常の `v-click` と同様にアニメーションしながら表示されます。その後に非表示にするときは、要素はアンマウントされます。要素は非表示のスタイルが適用された後、スライドから削除されます。非表示にされた要素は空白として残りません。`@vue:mounted` や `@vue:unmounted` といったライフサイクルフックはクリック時に実行されます。
+
+
+```md
+<!-- このコンポーネントの `onMounted` は3 回目のクリックで実行されます。スライドが読み込まれたときではありません -->
+<MyConfetti v-click.mount="3" />
+
+<div v-click.mount="2" @vue:mounted="console.log('2 回クリックされました')" />
+```
+
+> [!TIP]
+>
+> - コンテンツの各ルート要素は、個別にアニメーションされます。テキストは `<span>` で囲われます。複数のルートノードをレンダリングするコンポーネントはマウント、アンマウントされますが、アニメーション化できません。
+> - `.mount` 要素の中に `v-click` を入れないでください。クリック数のカウントが遅れ、正しく表示されなくなります。
+> - スライドは「次のクリック」プレビューや一覧ビューでもレンダリングされ、マウントされます。発表ビューのみで表示したい場合には、[`$renderContext`](/guide/global-context#render-context) を使用してください。
+
 ### 総クリック数のカスタマイズ {#total}
 
 デフォルトでは、Slidev は次のスライドに進む前に必要なクリック数を自動的に計算します。これを上書きするには、フロントマターの `clicks` オプションを使用します:
@@ -324,7 +401,7 @@ clickAnimation: up
 }
 ```
 
-詳しくは [スタイルのカスタマイズ](/custom/directory-structure#style) をご覧ください。
+詳しくは [スタイルのカスタマイズ](/custom/directory-structure#style) をご覧ください。スライド番号を書く代わりに表示されているスライドを指定する場合には、`.slidev-page-active` を使用してください。詳しくは [アクティブなスライドを指定する](/custom/directory-structure#targeting-the-active-slide) をご覧ください。
 
 ## モーション {#motion}
 

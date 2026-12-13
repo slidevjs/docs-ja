@@ -78,6 +78,18 @@ Slidev のローカルサーバーを起動します。
 - `--theme`, `-t` (`string`): 指定したテーマでオーバーライドする
 - `--omit-background` (`boolean`, デフォルト: `false`): デフォルトのブラウザ背景を削除する
 
+## `slidev export-notes [...entry]` {#export-notes}
+
+プレゼンターノートを PDF に出力します。ノートが含まれるスライドのノート、タイトルとスライド番号が出力され、スライドのプレビューとノートがないスライドは含まれません。事前に必要なものや例は [プレゼンターノートを出力する](/guide/exporting#presenter-notes) を参照してください。
+
+- `[entry]` (`string`, デフォルト: `slides.md`): スライド Markdown ファイルのパス
+
+オプション:
+
+- `--output` (`string`, デフォルト: `exportFilename` が設定されていれば `[exportFilename]-notes.pdf` 、それ以外では `[entry]-export-notes.pdf`): 出力する先。拡張子 `.pdf` がついていなければ、自動的に追加されます。
+- `--timeout` (`number`, デフォルト: `30000`): ページ出力のタイムアウト (ミリ秒)
+- `--wait` (`number`, デフォルト: `0`): ページ出力前に待機する時間 (ミリ秒)
+
 ## `slidev format [entry]` {#format}
 
 Markdown ファイルをフォーマットします。これはスライドの内容ではなく、Markdown ファイルの構成のみをフォーマットすることに注意してください。

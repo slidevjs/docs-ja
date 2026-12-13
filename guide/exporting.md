@@ -108,6 +108,22 @@ $ slidev export --format png
 $ slidev export --format md
 ```
 
+## プレゼンターノート {#presenter-notes}
+
+プレゼンターノートをスライドとは別々に印刷したい場合、[`slidev export-notes`](../builtin/cli#export-notes) を使用してください。これにはスライドエクスポートと同様に [Playwright のインストール](#cli) が必要です。
+
+```bash
+$ slidev export-notes
+```
+
+デフォルトでは、`./slides-export-notes.pdf` が生成されます。PDF にはノートが含まれているスライドのノート、スライドのタイトルと番号が含まれます。ノートが含まれないスライドは除外され、スライドのプレビューは含まれません。
+
+出力するマークダウンファイルや出力ファイル名を指定するには:
+
+```bash
+$ slidev export-notes talk.md --output speaker-notes.pdf
+```
+
 ## オプション
 
 `slidev export` コマンドで使用できる一般的なオプションを以下に示します。オプションの完全なリストについては、[CLI ドキュメント](../builtin/cli#export) を参照してください。
@@ -256,7 +272,7 @@ PDF または PNG に絵文字がない場合、環境に必要なフォント (
 これは、例えば CI/CD のようなコンテナ内の Linux 環境に影響を与える可能性があります。例えば、以下のように修正できます。
 
 ```bash
-$ curl -L --output NotoColorEmoji.ttf https://github.com/googlefonts/noto-emoji/raw/main/fonts/NotoColorEmoji.ttf
+$ curl -L --output NotoColorEmoji.ttf https://github.com/googlefonts/noto-emoji/raw/main/2D/fonts/NotoColorEmoji.ttf
 $ sudo mv NotoColorEmoji.ttf /usr/local/share/fonts/
 $ fc-cache -fv
 ```

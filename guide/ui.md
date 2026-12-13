@@ -16,6 +16,7 @@ outline: deep
 | キーボードショートカット            | ナビゲーションバーのボタン                                                            | 説明                                                                     |
 | ----------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
 | <kbd>f</kbd>                        | <carbon-maximize class="inline-icon-btn"/> <carbon-minimize class="inline-icon-btn"/> | 全画面表示の切り替え                                                     |
+| <kbd>cmd</kbd>+<kbd>enter</kbd> / <kbd>ctrl</kbd>+<kbd>F5</kbd> | -                                                                                     | 全画面表示の切り替え (Google Slides の "スライドショー"、ワイヤレスプレゼンターのショートカット) |
 | <kbd>right</kbd> / <kbd>space</kbd> | <carbon-arrow-right class="inline-icon-btn"/>                                         | 次のアニメーションまたはスライド                                         |
 | <kbd>left</kbd>                     | <carbon-arrow-left class="inline-icon-btn"/>                                          | 前のアニメーションまたはスライド                                         |
 | <kbd>up</kbd>                       | -                                                                                     | 前のスライド                                                             |
@@ -33,6 +34,20 @@ outline: deep
 | <kbd>g</kbd>                        | -                                                                                     | goto... を表示                                                           |
 
 > [ショートカットを設定](../custom/config-shortcuts) できます。
+
+### 不測のスライド送りを抑制する {#suppressing-accidental-advances}
+
+もしワイヤレスプレゼンターを 1 回進めると 2 回進んでしまう場合、[headmatter](/custom/#headmatter) で `advanceDebounce` を設定してください:
+
+```yaml
+---
+advanceDebounce: 100 # milliseconds; デフォルトは 0 (無効)
+---
+```
+
+最初のスライド送りはすぐ実行されます。それ以降の `next()` や `nextSlide()` はキーボードでの操作やボタン、またはこれらのメソッド使ったページ送りも含め無視されます。抑制はスライド送りとスライドのアニメーションで共通です。無視された送りは抑制時間を延長することなく、また後から実行されません。抑制時間が終わったか、その後の送りは実行されます。
+
+戻り操作、明示的なジャンプは即座に実行され、抑制時間はリセットされます。印刷やエクスポートは影響しません。キーを押し続けた場合でも Slidev 通常のリピート機能が働きますが、このときも送りの抑制は働きます。意図的に送れない場合には、`advanceDebounce` を小さい値に設定してください。制限をなくすには、`0` を設定してください。
 
 ## クイックオーバービュー {#quick-overview}
 

@@ -20,6 +20,24 @@ fonts:
 
 フォントはデフォルトで**CDN を通じてプロバイダーから自動的にインポートされます。デフォルトは [Google Fonts](https://fonts.google.com/)** です。つまり、Google Fonts で利用可能なフォントを直接使用できます。
 
+## ボディフォント
+
+- オプション: `sans` | `serif` | `mono`
+- デフォルト: `sans`
+
+デフォルトでは、スライドのボディテキストは `sans` フォントです。代わりにベーステキストで使用するフォントの役割を指定するには、`fonts.body` を使用します:
+
+```yaml
+---
+fonts:
+  # ベーステキストに serif を使う
+  body: serif
+  serif: Robot Slab
+---
+```
+
+これはベーステキストのみ変更します。`font-sans` と `font-serif`、`font-mono` クラスは、それぞれのフォントを使います。
+
 ## ローカルフォント
 
 デフォルトでは、Slidev は `fonts` 設定を通じて指定されたすべてのフォントが Google Fonts から来ると想定しています。ローカルフォントを使用する場合は、`fonts.local` を指定して自動インポートを無効にします。

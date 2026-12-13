@@ -71,8 +71,13 @@ pwa: false
 overviewSnapshots: false
 # vue-router のルーターモードを指定します。"history" 、"hash"、または "memory" が指定できます
 routerMode: history
+# ignore duplicate forward navigation within this many milliseconds (0 disables it)
+advanceDebounce: 0
 
-# スライドのカラースキーマを強制します。'auto'、'light'、または 'dark' が指定できます
+# スライドのカラースキーマ
+# - 'auto' はシステムの設定に従い、切り替えもできるようにします。
+# - 'light', 'dark' はスキーマを強制し、切り替えはできないようにします。
+# - 'light dark', 'dark light' はデフォルトを指定し、切り替えはできるようにします。
 colorSchema: auto
 # スライドのアスペクト比を指定します
 aspectRatio: 16/9
@@ -134,6 +139,8 @@ seoMeta:
 ```
 
 詳細については、[型定義](https://github.com/slidevjs/slidev/blob/main/packages/types/src/config.ts) を確認してください。
+
+`colorSchema` を `auto` にすると、システムの設定に従って選択され、切り替えもできます。`light` と `dark` はそのスキーマを強制します。`light dark`, `dark light` を使うと、カラースキーマの切り替えは許可しながら、初期スキーマを指定できます。スキーマ指定が保存されていなければ、最初のスキーマが初期値になります。手動で切り替えると、その選択はブラウザのローカルストレージに保存され、同じオリジンで跨いで共有されます。
 
 ## スライドごとの設定 {#frontmatter}
 
